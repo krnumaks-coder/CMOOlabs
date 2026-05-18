@@ -76,16 +76,18 @@
 
         static void AddNewTile()
         {
-            List<(int, int)> empty = new List<(int, int)>();
-            for (int i = 0; i < 4; i++)
-                for (int j = 0; j < 4; j++)
-                    if (board[i, j] == 0)
-                        empty.Add((i, j));
-
-            if (empty.Count == 0) return;
-
-            var (r, c) = empty[rnd.Next(empty.Count)];
-            board[r, c] = rnd.Next(10) == 0 ? 4 : 2;
+            int attempts = 0;
+            while (attempts < 100)
+            {
+                int r = rnd.Next(4);
+                int c = rnd.Next(4);
+                if (board[r, c] == 0)
+                {
+                    board[r, c] = rnd.Next(10) == 0 ? 4 : 2;
+                    return;
+                }
+                attempts++;
+            }
         }
 
         static int MoveLeft()
