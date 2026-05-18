@@ -1,3 +1,5 @@
 <Solution>
+  <Project Path="../lab3task1/lab3task1.csproj" Id="bb1b9b47-c4b3-4986-a9c4-246026258b0c" />
+  <Project Path="../lab3task2/lab3task2.csproj" Id="79038a60-43ed-4d0d-af0e-63ff990798ac" />
   <Project Path="Lab3game2048.csproj" />
 </Solution>
