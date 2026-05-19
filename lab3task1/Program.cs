@@ -4,39 +4,99 @@
     {
         static void Main(string[] args)
         {
-            int n = 10;
-            int[] arr = new int[n];
-            Random rnd = new Random();
+            Console.WriteLine("Оберіть спосіб введення:");
+            Console.WriteLine("1 - З клавіатури");
+            Console.WriteLine("2 - Випадкові числа");
+            int choice = Convert.ToInt32(Console.ReadLine());
 
-            for (int i = 0; i < n; i++)
-                arr[i] = rnd.Next(-50, 51);
+            int[] arr;
 
-            Console.Write("Масив: ");
-            foreach (int x in arr)
-                Console.Write(x + " ");
-            Console.WriteLine();
-
-            int pos = 0, neg = 0;
-            double sum = 0;
-
-            foreach (int x in arr)
+            switch (choice)
             {
-                if (x > 0) pos++;
-                else if (x < 0) neg++;
-                sum += x;
+                case 1:
+                    arr = InputFromKeyboard();
+                    break;
+                case 2:
+                    arr = InputFromRandom();
+                    break;
+                default:
+                    Console.WriteLine("Невірний вибір, використовую рандом");
+                    arr = InputFromRandom();
+                    break;
             }
 
-            Console.WriteLine("Додатніх: " + pos);
-            Console.WriteLine("Від'ємних: " + neg);
-            Console.WriteLine("Середнє: " + sum / n);
+            PrintArray("Масив:", arr);
 
-            int k = 6;
-            Array.Sort(arr, n - k, k);
+            Console.WriteLine("Додатніх: " + CountPositive(arr));
+            Console.WriteLine("Від'ємних: " + CountNegative(arr));
+            Console.WriteLine("Середнє: " + Average(arr));
 
-            Console.Write("Після сортування: ");
+            Console.Write("Скільки останніх елементів відсортувати (k)? ");
+            int k = Convert.ToInt32(Console.ReadLine());
+            SortLastK(arr, k);
+
+            PrintArray("Після сортування:", arr);
+        }
+
+        static int[] InputFromKeyboard()
+        {
+            Console.Write("Введіть розмір масиву: ");
+            int n = Convert.ToInt32(Console.ReadLine());
+            int[] arr = new int[n];
+            for (int i = 0; i < n; i++)
+            {
+                Console.Write("arr[" + i + "] = ");
+                arr[i] = Convert.ToInt32(Console.ReadLine());
+            }
+            return arr;
+        }
+
+        static int[] InputFromRandom()
+        {
+            Console.Write("Введіть розмір масиву: ");
+            int n = Convert.ToInt32(Console.ReadLine());
+            int[] arr = new int[n];
+            Random rnd = new Random();
+            for (int i = 0; i < n; i++)
+                arr[i] = rnd.Next(-50, 51);
+            return arr;
+        }
+
+        static void PrintArray(string label, int[] arr)
+        {
+            Console.Write(label + " ");
             foreach (int x in arr)
                 Console.Write(x + " ");
             Console.WriteLine();
+        }
+
+        static int CountPositive(int[] arr)
+        {
+            int count = 0;
+            foreach (int x in arr)
+                if (x > 0) count++;
+            return count;
+        }
+
+        static int CountNegative(int[] arr)
+        {
+            int count = 0;
+            foreach (int x in arr)
+                if (x < 0) count++;
+            return count;
+        }
+
+        static double Average(int[] arr)
+        {
+            double sum = 0;
+            foreach (int x in arr)
+                sum += x;
+            return sum / arr.Length;
+        }
+
+        static void SortLastK(int[] arr, int k)
+        {
+            Array.Sort(arr, arr.Length - k, k);
         }
     }
 }
